@@ -12,9 +12,11 @@
 <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0" id="meta-viewport" name="viewport"/>
 <link href="css/v0/984.c.a6d8f.css" rel="stylesheet" type="text/css"/><link href="css/v0/explore-sidebar.css" rel="stylesheet"/><link href="css/local.css" rel="stylesheet"/><link href="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" rel="icon"/>
 <script defer="" src="data/movies.js"></script>
+<script defer="" src="data/metadata.js"></script>
 <script defer="" src="js/explore.js"></script>
 <link href="css/v0/bundle.css" rel="stylesheet" type="text/css"/>
 <link href="css/v0/bundle(1).css" rel="stylesheet" type="text/css"/>
+<script defer src="js/nav-tips.js"></script>
 </head>
 <body data-page="explore">
 <div class="global-nav" id="db-global-nav">
@@ -152,30 +154,25 @@
             <div class="explore-all-selector-item">
               <div class="base-selector category-selector"><div class="base-selector-title"><span>年代</span></div></div>
             </div>
-            <div class="base-selector category-selector"><div class="base-selector-title"><span>排序</span></div></div>
+            <div class="base-selector category-selector"><div class="base-selector-title">片长</div></div>
+            <div class="base-selector category-selector"><div class="base-selector-title">出品公司</div></div>
           </div>
           <div class="rating-range"><div class="rating-range-title">评分区间</div></div>
           <label class="drc-checkbox explore-all-filter m simulation blue" for="qsqc"><div class="drc-checkbox-control"><span class="drc-checkbox-simulation"></span><input id="qsqc" type="checkbox" value="uncollect"/></div><div class="drc-checkbox-desc"><span class="drc-checkbox-text">未看过</span></div></label>
           <label class="drc-checkbox explore-all-filter m simulation blue" for="cgu91"><div class="drc-checkbox-control"><span class="drc-checkbox-simulation"></span><input id="cgu91" type="checkbox" value="playable"/></div><div class="drc-checkbox-desc"><span class="drc-checkbox-text">可播放</span></div></label>
         </div>
-      </div>
-      <div class="explore-menu-second">
-        <ul class="explore-menu-second-tag-list">
-          <li class="explore-menu-second-tag selected">全部</li>
-          <li class="explore-menu-second-tag">华语</li>
-          <li class="explore-menu-second-tag">欧美</li>
-          <li class="explore-menu-second-tag">韩国</li>
-          <li class="explore-menu-second-tag">日本</li>
-        </ul>
-        <div class="explore-filter-container">
-          <div class="rating-range"><div class="rating-range-title">评分区间</div></div>
-          <label class="drc-checkbox explore-filter m simulation blue" for="40nqh"><div class="drc-checkbox-control"><span class="drc-checkbox-simulation"></span><input id="40nqh" type="checkbox" value="uncollect"/></div><div class="drc-checkbox-desc"><span class="drc-checkbox-text">未看过</span></div></label>
-          <label class="drc-checkbox explore-filter m simulation blue" for="ck5k7"><div class="drc-checkbox-control"><span class="drc-checkbox-simulation"></span><input id="ck5k7" type="checkbox" value="playable"/></div><div class="drc-checkbox-desc"><span class="drc-checkbox-text">可播放</span></div></label>
+        <div id="panels"></div>
+        <div class="result-tools">
+          <span id="count" role="status"></span>
+          <div id="chosen"></div>
+          <button id="reset" type="button">重置筛选</button>
+          <div class="base-selector category-selector"><div class="base-selector-title">排序</div></div>
         </div>
+        <div id="order-panel"></div>
       </div>
       <div class="subject-list-main">
         <ul class="subject-list-list"></ul>
-        <p hidden="" id="empty-movies" role="status">暂无符合条件的电影</p>
+        <p hidden="" id="empty-movies" role="status">暂无符合条件的电影。可以移除上方的某个条件，或<button type="button" id="retry">重置筛选</button>。</p>
         <div class="subject-list-more">
           <button class="drc-button button l default default blue secondary block" type="button">加载更多</button>
         </div>

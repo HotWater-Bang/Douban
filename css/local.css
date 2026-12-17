@@ -390,3 +390,138 @@ body[data-page=explore] .drc-cover-pic {
 .local-rating-dialog .drc-slider-thumb:nth-of-type(3) .drc-slider-mark { left: 0; }
 .local-rating-dialog .drc-slider-thumb:nth-of-type(4) { left: 100%; }
 .local-rating-dialog .drc-slider-thumb:nth-of-type(4) .drc-slider-mark { right: 0; }
+
+/* 同一组筛选项适用于五个栏目。排序放在结果数旁，长选项只在已选区显示。 */
+body[data-page=explore] .explore-all-sticky {padding:15px 0 17px;}
+body[data-page=explore] .explore-all-selectors {row-gap:8px;}
+body[data-page=explore] .explore-all-selectors-main {column-gap:4px;row-gap:4px;}
+body[data-page=explore] .explore-all-selectors-main button {font-size:14px;}
+body[data-page=explore] .local-active-filter {background:#f0f6f9;color:#2277aa;}
+body[data-page=explore] .result-tools {display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px dashed #ddd;padding:10px 0 0;margin-top:12px;font-size:13px;color:#666;}
+#count {white-space:nowrap;}
+#chosen {display:flex;flex:1;flex-wrap:wrap;gap:5px;min-width:0;}
+#chosen:empty {display:none;}
+body[data-page=explore] :is(#reset,#retry,.remove-choice) {color:#2277aa;cursor:pointer;background:none;border:none;font:inherit;line-height:21px;padding:0 3px;border-radius:2px;}
+body[data-page=explore] #reset {margin-left:auto;}
+body[data-page=explore] #reset:disabled {cursor:default;color:#999;}
+body[data-page=explore] .remove-choice {background:#edf5f9;padding:1px 7px;}
+body[data-page=explore] :is(#reset:enabled,#retry,.remove-choice):hover {background:#2277aa;color:white;}
+body[data-page=explore] .metric {color:#666;font-size:12px;white-space:nowrap;display:block;margin-top:1px;}
+body[data-page=explore] .drc-subject-info-rating:has(+.metric) {margin:0;}
+body[data-page=explore] .filter-hint {font-size:12px;color:#626e76;line-height:1.6;margin:8px 4px 1px;}
+body[data-page=explore] .expand-card {margin:8px 0 0;width:100%;max-height:40vh;overflow:auto;}
+body[data-page=explore] .tag-group-list {display:flex;flex-wrap:wrap;gap:7px 9px;margin:0;padding:0;}
+body[data-page=explore] .tag-group-list .tag-group-item {margin:0;padding:0;}
+body[data-page=explore] #empty-movies {background:#f7f9fa;padding:34px 14px;margin:0;line-height:1.9;}
+body[data-page=explore] .explore-all-sticky:has(.expand-card:not([hidden])) {padding-bottom:15px;}
+@media(max-width:700px) {
+ body[data-page=explore] .explore-all-selectors-main {flex-basis:100%;column-gap:0;}
+ body[data-page=explore] .result-tools {gap:6px;}
+ body[data-page=explore] #chosen {order:4;flex:1 1 100%;}
+ body[data-page=explore] .explore-all-sticky {position:relative;}
+}body[data-page=explore] #chosen .remove-choice {background:#edf5f9;max-width:100%;overflow-wrap:anywhere;}
+body[data-page=explore] #chosen .remove-choice:hover {background:#2277aa;}
+@media(min-width:701px) {
+ body[data-page=explore] #filter-genre .tag-group-list {display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px;}
+ body[data-page=explore] #filter-genre .local-choice {width:100%;padding-inline:3px;}
+}
+@media(max-width:430px) {
+ body[data-page=explore] .explore-all-selectors-main button {font-size:13px;padding-inline:4px 17px;}
+}
+
+body[data-page=explore] #filter-sort .local-choice:disabled {
+    cursor: not-allowed;
+    color: #8b9295;
+    background: transparent;
+}
+body[data-page=explore] #filter-sort .tag-group-list {gap: 6px;}
+body[data-page=explore] #filter-sort .local-choice {padding-inline: 7px;}
+
+/* 类型和地区在菜单内即时多选 */
+body[data-page=explore] :is(#filter-genre,#filter-region) .tag-group {
+    width: 100%;
+    margin-top: 3px;
+}
+body[data-page=explore] .extra-options {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed #d2dce1;
+}
+body[data-page=explore] .multi-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    position: sticky;
+    bottom: -10px;
+    background: var(--movie-panel);
+    padding: 7px 0 3px;
+    margin-top: 2px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #626e76;
+}
+body[data-page=explore] :is(.more-options,.multi-done) {
+    cursor: pointer;
+    border: 0;
+    border-radius: 3px;
+    background: transparent;
+    color: var(--movie-link);
+    white-space: nowrap;
+    font: inherit;
+    padding: 3px 6px;
+    line-height: 22px;
+}
+body[data-page=explore] .multi-done { font-size: 13px; padding: 1px 9px; }
+body[data-page=explore] :is(.more-options,.multi-done):hover { background: #e1ebf1; }
+body[data-page=explore] .more-options::after {
+    content: '';
+    display: inline-block;
+    margin: 0 0 3px 6px;
+    width: 5px;
+    height: 5px;
+    border-right: 1px solid;
+    border-bottom: 1px solid;
+    transform: rotate(45deg);
+}
+body[data-page=explore] .more-options[aria-expanded=true]::after {
+    transform: rotate(225deg);
+    margin-bottom: 0;
+}
+body[data-page=explore] .choice-pair {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+}
+
+/* 两页共用的全局频道提示，透明上边框连接导航和提示框。 */
+#db-global-nav .global-nav-items a:focus-visible {
+    color: #fff;
+    outline: 1px solid #fff;
+    outline-offset: -3px;
+}
+.channel-tip {
+    position: fixed;
+    z-index: 10000;
+    box-sizing: border-box;
+    width: max-content;
+    max-width: calc(100% - 16px);
+    border-top: 6px solid transparent;
+    border-radius: 9px 9px 3px 3px;
+    padding: 5px 10px;
+    background: #45494d padding-box;
+    color: #fff;
+    font: 12px/1.6 var(--movie-font);
+    text-align: left;
+}
+.channel-tip::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: var(--arrow-x);
+    transform: translateX(-50%);
+    border: solid transparent;
+    border-width: 0 5px 5px;
+    border-bottom-color: #45494d;
+}
